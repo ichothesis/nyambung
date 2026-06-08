@@ -44,12 +44,12 @@ export default function ResultModal({
     <Modal open={open} onClose={onClose}>
       <div className="flex flex-col items-center gap-4 pb-1 text-center">
         <div>
-          <p className="text-2xl font-bold">
+          <p className="text-3xl font-extrabold tracking-tight">
             {won ? "Selamat! 🎉" : "Yah, belum berhasil"}
           </p>
           <p className="mt-1 text-sm text-[var(--muted)]">
             {won
-              ? "Kamu menemukan semua benang merah hari ini."
+              ? "Kamu menemukan semua tautan hari ini."
               : "Semua jawaban sudah terungkap. Coba lagi besok!"}
           </p>
         </div>
@@ -59,7 +59,7 @@ export default function ResultModal({
         <button
           type="button"
           onClick={onShare}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-[var(--fg)] px-6 py-3 text-base font-bold text-[var(--bg)] transition-opacity hover:opacity-90"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-base font-bold text-brand-ink shadow-tile transition-colors hover:bg-brand-strong"
         >
           <svg
             width="18"

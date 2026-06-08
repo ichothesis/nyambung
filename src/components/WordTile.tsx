@@ -26,12 +26,12 @@ export default function WordTile({
       aria-pressed={selected}
       className={[
         "flex aspect-square items-center justify-center rounded-lg px-1 text-center",
-        "text-[11px] font-extrabold uppercase leading-none tracking-tight sm:text-sm",
-        "transition-[transform,background-color,color] duration-100 active:scale-95",
+        "text-xs font-bold uppercase leading-none tracking-tight sm:text-sm",
+        "transition-[transform,background-color,color] duration-150 active:scale-95",
         "disabled:cursor-default",
         selected
           ? "scale-[1.04] bg-[var(--fg)] text-[var(--bg)]"
-          : "bg-[var(--tile)] text-[var(--tile-fg)]",
+          : "bg-[var(--tile)] text-[var(--tile-fg)] hover:bg-[var(--tile-hover)]",
         shaking ? "animate-shake" : "",
         popping ? "animate-pop" : "",
       ].join(" ")}

@@ -6,7 +6,7 @@ export const GROUP_COUNT = 4;
 
 /** The site URL used in the share text. Override via NEXT_PUBLIC_SITE_URL. */
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://benangmerah.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://katautan.app";
 
 export interface DifficultyMeta {
   /** Indonesian difficulty label. */

@@ -1,4 +1,4 @@
-/* Benang Merah service worker — app shell + today's-puzzle offline support. */
+/* Katautan service worker — app shell + today's-puzzle offline support. */
 const VERSION = "bm-v1";
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;

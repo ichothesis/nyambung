@@ -15,7 +15,8 @@ import { loadProgress, recordResult, saveProgress } from "./storage";
 import { logPlay } from "./analytics";
 import type { GameStatus, Guess, Puzzle, PuzzleGroup } from "./types";
 
-const POP_MS = 420; // correct-guess "lock in" animation
+const GATHER_MS = 430; // correct tiles slide up into the top row
+const LIFT_MS = 240; // brief "lock in" pulse before collapsing into the bar
 const SHAKE_MS = 480; // wrong-guess shake
 const MSG_MS = 2200; // toast lifetime
 
@@ -40,7 +41,7 @@ export interface BenangMerahState {
   /** Input is locked while an animation plays. */
   busy: boolean;
   mounted: boolean;
-  /** Increments on each user-initiated shuffle (drives the shuffle animation). */
+  /** Bumps whenever the grid should FLIP-animate a reorder (shuffle or solve). */
   shuffleCount: number;
   // actions
   toggle: (word: string) => void;
@@ -184,19 +185,30 @@ export function useBenangMerah(puzzle: Puzzle): BenangMerahState {
     setBusy(true);
 
     if (match) {
-      setAnim({ kind: "pop", words: guess });
       const willWin = solved.length + 1 >= puzzle.groups.length;
-      after(POP_MS, () => {
-        setSolved((prev) => [...prev, match]);
-        setOrder((prev) => prev.filter((w) => !guess.includes(w)));
-        setSelected([]);
-        setAnim(null);
-        setBusy(false);
-        if (willWin) {
-          setStatus("won");
-          flash("Selamat! Kamu menemukan semua benang merah.");
-          logPlay(puzzle.puzzle_date, true, MAX_MISTAKES - mistakesLeft);
-        }
+      // Phase 1 — gather the four correct tiles to the top row (FLIP-animated).
+      setOrder((prev) => [
+        ...guess,
+        ...prev.filter((w) => !guess.includes(w)),
+      ]);
+      setShuffleCount((c) => c + 1);
+      after(GATHER_MS, () => {
+        // Phase 2 — a brief "lock in" pulse on the gathered row.
+        setAnim({ kind: "pop", words: guess });
+        after(LIFT_MS, () => {
+          // Phase 3 — collapse into the colored bar; the rest slide up to fill.
+          setSolved((prev) => [...prev, match]);
+          setOrder((prev) => prev.filter((w) => !guess.includes(w)));
+          setShuffleCount((c) => c + 1);
+          setSelected([]);
+          setAnim(null);
+          setBusy(false);
+          if (willWin) {
+            setStatus("won");
+            flash("Selamat! Kamu menemukan semua tautan.");
+            logPlay(puzzle.puzzle_date, true, MAX_MISTAKES - mistakesLeft);
+          }
+        });
       });
     } else {
       setAnim({ kind: "shake", words: guess });

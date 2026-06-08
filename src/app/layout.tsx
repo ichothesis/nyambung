@@ -3,14 +3,14 @@ import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Benang Merah — Teka-teki Kata Harian",
+  title: "Katautan — Teka-teki Kata Harian",
   description:
-    "Benang Merah: temukan benang merah antar kata. Susun 16 kata ke dalam 4 kelompok tersembunyi. Teka-teki baru setiap hari.",
-  applicationName: "Benang Merah",
+    "Katautan: temukan tautan antar kata. Susun 16 kata ke dalam 4 kelompok tersembunyi. Teka-teki baru setiap hari.",
+  applicationName: "Katautan",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Benang Merah",
+    title: "Katautan",
     statusBarStyle: "black-translucent",
   },
   icons: {
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1216" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1117" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -34,10 +34,9 @@ export const viewport: Viewport = {
 const themeInitScript = `
 (function() {
   try {
+    // Default to light (day) mode; only go dark if the user explicitly chose it.
     var stored = localStorage.getItem('bm-theme');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var dark = stored ? stored === 'dark' : prefersDark;
-    if (dark) document.documentElement.classList.add('dark');
+    if (stored === 'dark') document.documentElement.classList.add('dark');
   } catch (e) {}
 })();
 `;

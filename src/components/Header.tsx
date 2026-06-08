@@ -53,12 +53,15 @@ export default function Header({ onHowToPlay, onStats }: HeaderProps) {
           </IconButton>
         </div>
 
-        <h1 className="select-none text-center font-semibold tracking-tight">
-          <span className="text-[15px] uppercase tracking-[0.25em] text-[var(--muted)]">
-            Benang
-          </span>{" "}
-          <span className="text-[15px] uppercase tracking-[0.25em]">Merah</span>
-        </h1>
+        <div className="flex select-none items-center gap-2">
+          <span aria-hidden="true" className="grid grid-cols-2 gap-[2px]">
+            <span className="h-2 w-2 rounded-[2px] bg-mudah" />
+            <span className="h-2 w-2 rounded-[2px] bg-sedang" />
+            <span className="h-2 w-2 rounded-[2px] bg-sulit" />
+            <span className="h-2 w-2 rounded-[2px] bg-rumit" />
+          </span>
+          <h1 className="text-xl font-bold tracking-tight">Katautan</h1>
+        </div>
 
         <div className="flex items-center gap-2">
           <IconButton label="Statistik" onClick={onStats}>

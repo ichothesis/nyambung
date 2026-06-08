@@ -1,6 +1,6 @@
 /**
  * Generate PWA icons with no image dependencies.
- * Draws the Benang Merah mark: a 2x2 grid of the four difficulty colors on a
+ * Draws the Katautan mark: a 2x2 grid of the four difficulty colors on a
  * dark background. Run with: node scripts/gen-icons.mjs
  */
 import zlib from "node:zlib";

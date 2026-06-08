@@ -1,8 +1,9 @@
-# Benang Merah
+# Katautan
 
-A daily word-grouping puzzle for the Indonesian market — find the _benang merah_
-(common thread) and sort 16 words into 4 hidden groups of 4. NYT Connections, but
-culturally Indonesian. Mobile-first PWA, **no login required**.
+A daily word-grouping puzzle for the Indonesian market — find the _tautan_ (the
+link) between words and sort 16 into 4 hidden groups of 4. NYT Connections, but
+culturally Indonesian. Mobile-first PWA, **no login required**. The name is a play
+on _kata_ (word) + _tautan_ (link).
 
 ![icon](public/icons/icon-192.png)
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Modal from "@/components/Modal";
+import HowToPlayDemo from "@/components/HowToPlayDemo";
 import { DIFFICULTY_META } from "@/lib/constants";
 import { useSettings } from "@/lib/settings";
 import type { Difficulty } from "@/lib/types";
@@ -24,14 +25,18 @@ function Toggle({
         aria-label={label}
         onClick={() => onChange(!checked)}
         className={[
-          "relative h-6 w-11 shrink-0 rounded-full transition-colors",
-          checked ? "bg-sedang" : "bg-[var(--border)]",
+          "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full",
+          "ring-1 ring-inset transition-colors",
+          checked
+            ? "bg-brand ring-transparent"
+            : "bg-[var(--tile-hover)] ring-[var(--border)]",
         ].join(" ")}
       >
         <span
           className={[
-            "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform",
-            checked ? "translate-x-[22px]" : "translate-x-0.5",
+            "inline-block h-5 w-5 transform rounded-full bg-white shadow-sm",
+            "ring-1 ring-black/10 transition-transform",
+            checked ? "translate-x-[1.375rem]" : "translate-x-0.5",
           ].join(" ")}
         />
       </button>
@@ -51,9 +56,11 @@ export default function HowToPlayModal({
   return (
     <Modal open={open} onClose={onClose} title="Cara Bermain">
       <div className="flex flex-col gap-4 text-sm leading-relaxed">
+        <HowToPlayDemo />
+
         <p>
-          Temukan <strong>benang merah</strong> — susunan empat kata yang punya
-          satu kesamaan.
+          Temukan <strong>tautan</strong> — susunan empat kata yang punya satu
+          kesamaan.
         </p>
 
         <ul className="flex flex-col gap-1.5 text-[var(--muted)]">

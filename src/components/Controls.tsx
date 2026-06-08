@@ -9,7 +9,7 @@ interface ControlsProps {
 }
 
 const pill =
-  "rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-default";
+  "rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-[var(--tile)] disabled:opacity-40 disabled:cursor-default";
 
 export default function Controls({
   onShuffle,
@@ -41,10 +41,10 @@ export default function Controls({
         onClick={onSubmit}
         disabled={disabled || !canSubmit}
         className={[
-          "rounded-full px-6 py-2.5 text-sm font-bold transition-all",
+          "rounded-full px-7 py-2.5 text-sm font-bold transition-all",
           "disabled:cursor-default",
           canSubmit && !disabled
-            ? "bg-[var(--fg)] text-[var(--bg)] hover:opacity-90"
+            ? "bg-brand text-brand-ink shadow-tile hover:bg-brand-strong"
             : "border border-[var(--border)] text-[var(--muted)] opacity-60",
         ].join(" ")}
       >

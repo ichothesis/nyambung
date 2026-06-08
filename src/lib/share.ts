@@ -29,7 +29,7 @@ export function buildShareText(
   guesses: readonly Guess[],
   url: string = SITE_URL
 ): string {
-  const header = `Benang Merah ${formatShareDate(puzzle.puzzle_date)}`;
+  const header = `Katautan ${formatShareDate(puzzle.puzzle_date)}`;
   const rows = guessDifficultyRows(puzzle, guesses).map((row) =>
     row.map((d) => DIFFICULTY_META[d].emoji).join("")
   );

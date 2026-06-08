@@ -40,9 +40,27 @@ const config: Config = {
           DEFAULT: "#b07ad1", // purple — difficulty 4
           fg: "#2c0a3d",
         },
+        // Accent (theme-aware via CSS vars)
+        brand: "var(--brand)",
+        "brand-strong": "var(--brand-strong)",
+        "brand-ink": "var(--brand-ink)",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        // Clean, modern geometric-ish sans.
+        sans: [
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif",
+        ],
+      },
+      boxShadow: {
+        tile: "var(--shadow)",
+        press: "var(--shadow-press)",
       },
       keyframes: {
         shake: {

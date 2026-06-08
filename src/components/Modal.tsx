@@ -39,7 +39,7 @@ export default function Modal({ open, onClose, title, children }: ModalProps) {
       >
         <div className="mb-3 flex items-center justify-between">
           {title ? (
-            <h2 className="text-lg font-bold">{title}</h2>
+            <h2 className="text-xl font-bold tracking-tight">{title}</h2>
           ) : (
             <span />
           )}

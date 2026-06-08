@@ -1,4 +1,4 @@
--- Benang Merah — Supabase schema + RLS
+-- Katautan — Supabase schema + RLS
 -- Run this in the Supabase SQL editor (or `supabase db` / psql) once.
 -- Safe to re-run: uses IF NOT EXISTS / drop-and-recreate for policies.
 

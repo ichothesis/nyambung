@@ -103,13 +103,13 @@ export default function GameBoard({
 
       {gameOver && (
         <div className="animate-fade-in flex flex-col items-center gap-3 py-2 text-center">
-          <p className="text-lg font-bold">
+          <p className="text-2xl font-extrabold tracking-tight">
             {status === "won" ? "Selamat! 🎉" : "Coba lagi besok."}
           </p>
           <button
             type="button"
             onClick={() => setResultOpen(true)}
-            className="rounded-full bg-[var(--fg)] px-6 py-2.5 text-sm font-bold text-[var(--bg)] transition-opacity hover:opacity-90"
+            className="rounded-full bg-brand px-6 py-2.5 text-sm font-bold text-brand-ink shadow-tile transition-colors hover:bg-brand-strong"
           >
             Lihat hasil & bagikan
           </button>

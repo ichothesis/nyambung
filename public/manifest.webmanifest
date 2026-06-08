@@ -1,15 +1,15 @@
 {
-  "name": "Benang Merah — Teka-teki Kata Harian",
-  "short_name": "Benang Merah",
-  "description": "Temukan benang merah antar kata. Susun 16 kata ke dalam 4 kelompok tersembunyi. Teka-teki baru setiap hari.",
+  "name": "Katautan — Teka-teki Kata Harian",
+  "short_name": "Katautan",
+  "description": "Temukan tautan antar kata. Susun 16 kata ke dalam 4 kelompok tersembunyi. Teka-teki baru setiap hari.",
   "lang": "id",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f1216",
-  "theme_color": "#0f1216",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "categories": ["games", "education", "word"],
   "icons": [
     {
