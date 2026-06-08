@@ -1,0 +1,52 @@
+[
+  {
+    "puzzle_date": "2026-06-08",
+    "is_published": true,
+    "groups": [
+      { "difficulty": 1, "name": "Rasa dasar", "words": ["MANIS", "ASIN", "PAHIT", "ASAM"] },
+      { "difficulty": 2, "name": "Bumbu dapur", "words": ["BAWANG", "GARAM", "MERICA", "KUNYIT"] },
+      { "difficulty": 3, "name": "Sungai di Indonesia", "words": ["MUSI", "KAPUAS", "BENGAWAN", "MAHAKAM"] },
+      { "difficulty": 4, "name": "MATA ___", "words": ["HARI", "AIR", "KAKI", "PELAJARAN"] }
+    ]
+  },
+  {
+    "puzzle_date": "2026-06-09",
+    "is_published": true,
+    "groups": [
+      { "difficulty": 1, "name": "Hari dalam seminggu", "words": ["SENIN", "SELASA", "RABU", "KAMIS"] },
+      { "difficulty": 2, "name": "Alat musik tradisional", "words": ["ANGKLUNG", "GAMELAN", "KENDANG", "SASANDO"] },
+      { "difficulty": 3, "name": "Klub sepak bola Indonesia", "words": ["PERSIB", "PERSIJA", "AREMA", "PSIS"] },
+      { "difficulty": 4, "name": "NASI ___", "words": ["GORENG", "UDUK", "KUNING", "PADANG"] }
+    ]
+  },
+  {
+    "puzzle_date": "2026-06-10",
+    "is_published": true,
+    "groups": [
+      { "difficulty": 1, "name": "Warna", "words": ["MERAH", "KUNING", "HIJAU", "BIRU"] },
+      { "difficulty": 2, "name": "Pulau besar di Indonesia", "words": ["JAWA", "SUMATRA", "PAPUA", "SULAWESI"] },
+      { "difficulty": 3, "name": "Pahlawan nasional", "words": ["SUDIRMAN", "KARTINI", "HATTA", "DIPONEGORO"] },
+      { "difficulty": 4, "name": "AIR ___", "words": ["TERJUN", "MATA", "PUTIH", "MANCUR"] }
+    ]
+  },
+  {
+    "puzzle_date": "2026-06-11",
+    "is_published": true,
+    "groups": [
+      { "difficulty": 1, "name": "Buah-buahan", "words": ["MANGGA", "PISANG", "JAMBU", "DURIAN"] },
+      { "difficulty": 2, "name": "Provinsi di Indonesia", "words": ["ACEH", "BALI", "RIAU", "JAMBI"] },
+      { "difficulty": 3, "name": "Tarian tradisional", "words": ["SAMAN", "KECAK", "JAIPONG", "PENDET"] },
+      { "difficulty": 4, "name": "RUMAH ___", "words": ["SAKIT", "MAKAN", "KACA", "ADAT"] }
+    ]
+  },
+  {
+    "puzzle_date": "2026-06-12",
+    "is_published": true,
+    "groups": [
+      { "difficulty": 1, "name": "Anggota tubuh", "words": ["KEPALA", "TANGAN", "KAKI", "HIDUNG"] },
+      { "difficulty": 2, "name": "Alat transportasi umum", "words": ["BECAK", "BAJAJ", "OJEK", "ANGKOT"] },
+      { "difficulty": 3, "name": "Gunung di Indonesia", "words": ["MERAPI", "BROMO", "RINJANI", "SEMERU"] },
+      { "difficulty": 4, "name": "TUKANG ___", "words": ["KAYU", "CUKUR", "POS", "LISTRIK"] }
+    ]
+  }
+]

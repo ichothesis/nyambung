@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --fg: #121417;
+  --muted: #6b7280;
+  --tile: #eff1f5;
+  --tile-fg: #121417;
+  --border: #d6dae1;
+}
+
+.dark {
+  --bg: #0f1216;
+  --fg: #e8eaed;
+  --muted: #9aa3af;
+  --tile: #20262e;
+  --tile-fg: #e8eaed;
+  --border: #2c333c;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Prevent text selection on tap-heavy game UI */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
