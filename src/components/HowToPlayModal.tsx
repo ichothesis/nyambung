@@ -3,46 +3,7 @@
 import Modal from "@/components/Modal";
 import HowToPlayDemo from "@/components/HowToPlayDemo";
 import { DIFFICULTY_META } from "@/lib/constants";
-import { useSettings } from "@/lib/settings";
 import type { Difficulty } from "@/lib/types";
-
-function Toggle({
-  checked,
-  onChange,
-  label,
-}: {
-  checked: boolean;
-  onChange: (v: boolean) => void;
-  label: string;
-}) {
-  return (
-    <label className="flex cursor-pointer items-center justify-between gap-3">
-      <span className="text-sm font-semibold">{label}</span>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        onClick={() => onChange(!checked)}
-        className={[
-          "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full",
-          "ring-1 ring-inset transition-colors",
-          checked
-            ? "bg-brand ring-transparent"
-            : "bg-[var(--tile-hover)] ring-[var(--border)]",
-        ].join(" ")}
-      >
-        <span
-          className={[
-            "inline-block h-5 w-5 transform rounded-full bg-white shadow-sm",
-            "ring-1 ring-black/10 transition-transform",
-            checked ? "translate-x-[1.375rem]" : "translate-x-0.5",
-          ].join(" ")}
-        />
-      </button>
-    </label>
-  );
-}
 
 export default function HowToPlayModal({
   open,
@@ -51,8 +12,6 @@ export default function HowToPlayModal({
   open: boolean;
   onClose: () => void;
 }) {
-  const { colorblind, setColorblind } = useSettings();
-
   return (
     <Modal open={open} onClose={onClose} title="Cara Bermain">
       <div className="flex flex-col gap-4 text-sm leading-relaxed">
@@ -95,21 +54,6 @@ export default function HowToPlayModal({
         <p className="text-[var(--muted)]">
           Teka-teki baru terbit setiap tengah malam (WIB).
         </p>
-
-        <div className="border-t border-[var(--border)] pt-4">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
-            Pengaturan
-          </p>
-          <Toggle
-            checked={colorblind}
-            onChange={setColorblind}
-            label="Mode ramah buta warna"
-          />
-          <p className="mt-1.5 text-xs text-[var(--muted)]">
-            Menambahkan simbol pada tiap kelompok agar tidak hanya bergantung
-            pada warna.
-          </p>
-        </div>
       </div>
     </Modal>
   );

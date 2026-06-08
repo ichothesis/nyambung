@@ -69,6 +69,9 @@ export default function GameClient({ puzzle }: { puzzle: Puzzle }) {
           <p className="text-center text-xs text-[var(--muted)]">
             Katautan · teka-teki kata harian
           </p>
+          <p className="mt-0.5 text-center text-xs text-[var(--muted)]">
+            © {new Date().getFullYear()} Masbagik Softworks
+          </p>
         </footer>
 
         <HowToPlayModal open={showHowTo} onClose={() => setShowHowTo(false)} />

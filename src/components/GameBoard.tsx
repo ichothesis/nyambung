@@ -53,15 +53,6 @@ export default function GameBoard({
 
   return (
     <section className="flex w-full flex-col gap-4">
-      {/* Toast / status line — fixed height to avoid layout shift */}
-      <div className="flex h-7 items-center justify-center" aria-live="polite">
-        {message && (
-          <span className="animate-fade-in rounded-md bg-[var(--fg)] px-3 py-1 text-sm font-semibold text-[var(--bg)]">
-            {message}
-          </span>
-        )}
-      </div>
-
       {/* Solved groups */}
       {solved.length > 0 && (
         <div className="flex flex-col gap-2">
@@ -71,20 +62,32 @@ export default function GameBoard({
         </div>
       )}
 
-      {/* Remaining tiles */}
+      {/* Remaining tiles — the feedback toast floats over the grid (no reserved space) */}
       {order.length > 0 && (
-        <div ref={gridRef} className="relative grid grid-cols-4 gap-2 no-select">
-          {order.map((word) => (
-            <WordTile
-              key={word}
-              word={word}
-              selected={selected.includes(word)}
-              shaking={anim?.kind === "shake" && anim.words.includes(word)}
-              popping={anim?.kind === "pop" && anim.words.includes(word)}
-              disabled={busy || gameOver || !mounted}
-              onClick={() => toggle(word)}
-            />
-          ))}
+        <div className="relative">
+          <div ref={gridRef} className="relative grid grid-cols-4 gap-2 no-select">
+            {order.map((word) => (
+              <WordTile
+                key={word}
+                word={word}
+                selected={selected.includes(word)}
+                shaking={anim?.kind === "shake" && anim.words.includes(word)}
+                popping={anim?.kind === "pop" && anim.words.includes(word)}
+                disabled={busy || gameOver || !mounted}
+                onClick={() => toggle(word)}
+              />
+            ))}
+          </div>
+          <div
+            aria-live="polite"
+            className="pointer-events-none absolute inset-x-0 top-2 z-20 flex justify-center"
+          >
+            {message && (
+              <span className="animate-fade-in rounded-lg bg-[var(--fg)] px-3.5 py-1.5 text-sm font-semibold text-[var(--bg)] shadow-lg">
+                {message}
+              </span>
+            )}
+          </div>
         </div>
       )}
 

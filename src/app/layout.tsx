@@ -1,13 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
+import { SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
+const DESCRIPTION =
+  "Katautan: temukan tautan antar kata. Susun 16 kata ke dalam 4 kelompok tersembunyi. Teka-teki baru setiap hari.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Katautan — Teka-teki Kata Harian",
-  description:
-    "Katautan: temukan tautan antar kata. Susun 16 kata ke dalam 4 kelompok tersembunyi. Teka-teki baru setiap hari.",
+  description: DESCRIPTION,
   applicationName: "Katautan",
   manifest: "/manifest.webmanifest",
+  openGraph: {
+    type: "website",
+    siteName: "Katautan",
+    title: "Katautan — Teka-teki Kata Harian",
+    description: DESCRIPTION,
+    locale: "id_ID",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Katautan — Teka-teki Kata Harian",
+    description: DESCRIPTION,
+  },
   appleWebApp: {
     capable: true,
     title: "Katautan",
