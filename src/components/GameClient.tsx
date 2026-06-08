@@ -30,10 +30,7 @@ export default function GameClient({ puzzle }: { puzzle: Puzzle }) {
   return (
     <SettingsProvider>
       <div className="flex min-h-[100dvh] flex-col">
-        <Header
-          onHowToPlay={() => setShowHowTo(true)}
-          onStats={() => setShowStats(true)}
-        />
+        <Header onStats={() => setShowStats(true)} />
 
         <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 py-5">
           <p className="mb-2.5 text-center text-[15px] text-[var(--muted)]">

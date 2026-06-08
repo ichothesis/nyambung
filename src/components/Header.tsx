@@ -3,7 +3,6 @@
 import ThemeToggle from "@/components/ThemeToggle";
 
 type HeaderProps = {
-  onHowToPlay?: () => void;
   onStats?: () => void;
 };
 
@@ -29,31 +28,12 @@ function IconButton({
   );
 }
 
-export default function Header({ onHowToPlay, onStats }: HeaderProps) {
+export default function Header({ onStats }: HeaderProps) {
   return (
     <header className="border-b border-[var(--border)]">
-      <div className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between px-4">
-        <div className="flex items-center gap-2">
-          <IconButton label="Cara bermain" onClick={onHowToPlay}>
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-              <line x1="12" y1="17" x2="12.01" y2="17" />
-            </svg>
-          </IconButton>
-        </div>
-
-        <div className="flex select-none items-center gap-2">
+      <div className="relative mx-auto flex h-14 w-full max-w-2xl items-center justify-end px-4">
+        {/* Wordmark — absolutely centered across the full header width */}
+        <div className="pointer-events-none absolute inset-x-0 flex select-none items-center justify-center gap-2">
           <span aria-hidden="true" className="grid grid-cols-2 gap-[2px]">
             <span className="h-2 w-2 rounded-[2px] bg-mudah" />
             <span className="h-2 w-2 rounded-[2px] bg-sedang" />
